@@ -16,7 +16,7 @@ class SearchApi:
                 }
             ).json()
 
-            return map(lambda image: image["original"]["link"], results["images"])
+            return list(map(lambda image: image["original"]["link"], results["images"]))
         except Exception as e:
             print(f"Failed to do image search. Error: {e}")
             return None
