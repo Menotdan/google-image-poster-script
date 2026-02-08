@@ -1,7 +1,7 @@
 [project]
-name = "n8n-osu-beatmaps-clone"
+name = "google-image-poster-script"
 version = "0.1.0"
-description = "Project that loads the first 100 results for an image search query and posts it to a discord webhook."
+description = "Posts the first 100 results for an image search query to a discord webhook."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
