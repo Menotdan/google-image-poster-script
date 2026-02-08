@@ -1,0 +1,10 @@
+[project]
+name = "n8n-osu-beatmaps-clone"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "discord-webhook>=1.4.1",
+    "requests>=2.32.5",
+]
