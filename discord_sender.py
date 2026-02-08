@@ -11,4 +11,3 @@ class DiscordSender:
         
         webhook.add_embed(image_embed)
         webhook.execute()
-        pass

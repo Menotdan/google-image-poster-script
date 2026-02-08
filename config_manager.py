@@ -3,27 +3,42 @@ import configparser
 class ConfigManager:
     def __init__(self):
         self.config = self.get_config_or_fail()
-        self.discord_webhook_url = self.get_discord_webhook_url_or_fail()
-        self.search_api_key = self.get_search_api_key_or_fail()
 
-    def get_discord_webhook_url_or_fail(self):
-        discord_webhook_url = self.config.get("DiscordWebhook", "WebhookUrl", fallback=None)
-        if discord_webhook_url is None:
-            self.fail_with_message("No Discord Webhook URL provided!")
-        
-        return discord_webhook_url
+        self.discord_webhook_url = self._get_config_or_fail(
+            section = "DiscordWebhook",
+            option = "WebhookUrl",
+            fail_message="No Discord webhook URL provided!"
+        )
 
-    def get_search_api_key_or_fail(self):
-        search_api_key = self.config.get("SearchApi", "ApiKey", fallback=None)
-        if search_api_key is None:
-            self.fail_with_message("No SearchApi API key provided!")
+        self.search_api_key = self._get_config_or_fail(
+            section = "SearchApi",
+            option = "ApiKey",
+            fail_message = "No SearchApi API key provided!"
+        )
+
+        self.message_content = self._get_config_or_fail(
+            section = "Content",
+            option = "Message",
+            fail_message = "No message content provided!"
+        )
+
+        self.search_query = self._get_config_or_fail(
+            section = "Content",
+            option = "SearchQuery",
+            fail_message = "No search query provided!"
+        )
+    
+    def _get_config_or_fail(self, section, option, fail_message):
+        config = self.config.get(section, option, fallback=None)
+        if config is None:
+            self.fail_with_message(fail_message)
         
-        return search_api_key
+        return config
 
     def get_config_or_fail(self):
         config = configparser.ConfigParser()
         if len(config.read("config.ini")) != 1:
-            self.fail_with_message("No SearchApi API key provided!")
+            self.fail_with_message("No config.ini found!")
 
         return config
 
